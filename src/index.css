@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #fffdf7;
+    background-image: radial-gradient(rgba(99, 102, 241, 0.16) 1.25px, transparent 1.25px);
+    background-size: 22px 22px;
+    color: #1e1b4b;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* 3D Perspective & Whimsical Sticker Effects */
+.perspective-stage {
+  perspective: 1100px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.depth-layer-1 {
+  transform: translateZ(20px);
+}
+
+.depth-layer-2 {
+  transform: translateZ(40px);
+}
+
+.card-3d-surface {
+  box-shadow:
+    5px 6px 0px rgba(30, 27, 75, 0.9),
+    0 14px 28px -12px rgba(109, 40, 217, 0.22);
+}
+
+.card-3d-surface:hover {
+  box-shadow:
+    7px 9px 0px rgba(79, 70, 229, 0.95),
+    0 20px 36px -12px rgba(236, 72, 153, 0.28);
+}
+
+.sticker-btn-3d {
+  box-shadow: 3px 3px 0px #1e1b4b;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sticker-btn-3d:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px #1e1b4b;
+}
+
+.sticker-btn-3d:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px #1e1b4b;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-1deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, 16px) rotate(2.5deg);
+  }
+}
+
+@keyframes wigglePlayful {
+  0%, 100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+.animate-wiggle {
+  animation: wigglePlayful 4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-wiggle {
+    animation: none;
+  }
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm;
+  }
+
+  body {
+    background-color: #ffffff !important;
+    background-image: none !important;
+    color: #0f172a !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-break-inside-avoid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
